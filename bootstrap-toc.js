@@ -80,7 +80,7 @@
       generateNavEl: function(anchor, text) {
         var $a = $('<a class="nav-link"></a>');
         $a.attr("href", "#" + anchor);
-        $a.text(text);
+        $a.append(jQuery.parseHTML(text.split(/([-_.]+)/).join("<wbr>")));
         var $li = $("<li></li>");
         $li.append($a);
         return $li;
